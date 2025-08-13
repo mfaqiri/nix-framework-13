@@ -11,7 +11,7 @@
                 spacing = 4;
                 modules-left = [ "sway/workspaces" "sway/mode" "wlr/taskbar" ];
                 modules-center = [ "sway/window" "sway/scratchpad"  ];
-                modules-right = [ "pulseaudio" "temperature" "cpu" "memory" "keyboard-state" "clock" ];
+                modules-right = [ "pulseaudio" "temperature" "cpu" "memory" "keyboard-state" "battery" "clock" ];
 
                 "keyboard-state" = {
                     numlock = true;
@@ -33,7 +33,18 @@
                     tooltip = true;
                     tooltip-format = "{app}: {title}";
                 };
-
+                "battery" = {
+                            states = {
+                                    warning = 30;
+                                    critical = 15;
+                            };
+                            format = "{icon} {capacity}%";
+                            format-charging = "󰂄 {capacity}%";
+                            format-plugged = "{capacity}%";
+                            format-alt = "{time} {icon}";
+                            format-full = "󰁹 {capacity}%";
+                            format-icons = ["󰁺" "󰁾" "󰂀"];
+                    };
 
                 "pulseaudio" = {
                     format =  "{volume}% {icon} {format_source}";

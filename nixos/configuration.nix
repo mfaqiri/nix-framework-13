@@ -6,7 +6,8 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./desktop-host/desktopbundle.nix
+#      ./desktop-host/desktopbundle.nix
+      ./laptop-host/laptopbundle.nix
       ./nixosModules/modulebundle.nix
     ];
 
@@ -101,10 +102,30 @@
     kitty
 ];
 
+    fonts.packages = with pkgs; [
+        noto-fonts
+        noto-fonts-cjk-sans
+        noto-fonts-emoji
+        liberation_ttf
+        fira-code
+        fira-code-symbols
+        mplus-outline-fonts.githubRelease
+        dina-font
+        proggyfonts
+        font-awesome
+    ];
 
+
+    systemd.services.fprintd = {
+      wantedBy = [ "multi-user.target" ];
+      serviceConfig.Type = "simple";
+    };
+
+# Install the driver
 
 
   services = {
+    fprintd.enable = true;
     flatpak.enable = true;
     gnome = {
 
@@ -130,7 +151,7 @@
                     Comment=Sway run from a login shell
                     Exec=${pkgs.dbus}/bin/dbus-run-session -- bash -l -c sway
                     Type=Application''
-                        ).overrideAttrs (oldAttrs: rec {
+                        ).overrideAttrs (oldAttrs: {
                             passthru = {
                                 providedSessions = ["sway"];
 

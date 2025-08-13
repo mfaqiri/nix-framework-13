@@ -26,6 +26,7 @@
     fonts.fontconfig.enable = true;
 
   home.packages = with pkgs; [
+    steam
     blender
     makemkv
     zoom-us
@@ -82,7 +83,7 @@
 
       shellAliases = {
           ll = "ls -l";
-          update = "sudo nixos-rebuild switch --flake /home/mfaqiri/mysystem#myNixos";
+          update = "sudo nixos-rebuild switch --flake /home/mfaqiri/.config/nix#myNixos";
       };
 
       zplug = {

@@ -9,8 +9,8 @@
     ];
 
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod" ];
-  boot.initrd.kernelModules = [ "amdgpu" ];
-  boot.kernelModules = [ "kvm-amd" "v4l2loopback" "sg" "threadirqs" ];
+  boot.initrd.kernelModules = [  ];
+  boot.kernelModules = [  "v4l2loopback" "sg" "threadirqs" ];
   boot.extraModulePackages = with pkgs; [
 	vaapiVdpau
 	libvdpau-va-gl

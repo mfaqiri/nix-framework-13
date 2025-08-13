@@ -1,47 +1,69 @@
-{ ... }: {
+{pkgs, ...}: {
+  programs.nvf.settings.vim = {
+    lsp.enable = true;
 
-  programs.nvf.settings.vim.languages = {
+    luaConfigRC.myconfig =
+      /*
+      lua
+      */
+      ''
 
-    enableLSP = true;
-    enableFormat = true;
-    enableTreesitter = true;
+        local capabilities = vim.lsp.protocol.make_client_capabilities()
 
-    assembly.enable = true;
+        lspconfig = require('lspconfig')
 
-    bash.enable = true;
+        lspconfig.gdscript.setup(capabilities)
 
-    clang.enable = true;
+        lspconfig.cmake.setup(capabilities)
 
-    csharp.enable = true;
 
-    css.enable = true;
 
-    go.enable = true;
+      '';
 
-    html.enable = true;
+    languages = {
+      enableFormat = true;
+      enableTreesitter = true;
+      enableDAP = true;
 
-    java.enable = true;
+      assembly.enable = true;
 
-    lua.enable = true;
+      bash.enable = true;
 
-    markdown = {
-      enable = true;
+      clang.enable = true;
 
-      extensions.render-markdown-nvim.enable = true;
+      csharp.enable = true;
+
+      css.enable = true;
+      css.format.package = pkgs.nodePackages.prettier;
+
+      go.enable = true;
+
+      html.enable = true;
+
+      java.enable = true;
+
+      lua.enable = true;
+
+      markdown = {
+        enable = true;
+
+        extensions.render-markdown-nvim.enable = true;
+      };
+
+      nix.enable = true;
+
+      php.enable = true;
+
+      python.enable = true;
+
+      rust.enable = true;
+
+      sql.enable = true;
+
+      tailwind.enable = true;
+
+      ts.enable = true;
+      ts.format.package = pkgs.nodePackages.prettier;
     };
-
-    nix.enable = true;
-
-    php.enable = true;
-
-    python.enable = true;
-
-    rust.enable = true;
-
-    sql.enable = true;
-
-    tailwind.enable = true;
-
-    ts.enable = true;
-};
+  };
 }
