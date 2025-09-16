@@ -41,6 +41,7 @@
     parsec-bin
     transmission_4-gtk
     discord
+    godot
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
     # pkgs.hello
